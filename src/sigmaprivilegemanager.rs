@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS - Privilege Manager
-// Privilege escalation management inspired by Omarchy privilege handling and Linux sudo/pkexec
+// Privilege escalation management SigmaOS-native component
 
 extern crate alloc;
 

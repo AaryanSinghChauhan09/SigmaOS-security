@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-security — Privilege separation, LSM hooks, CVE auditor, and
-//! vulnerability scanner. Inspired by AppArmor, SELinux MAC, and
+//! vulnerability scanner. SigmaOS-native component
 //! Ubuntu Security Notices patterns.
 //!
 //! Design principles: single responsibility, fail-fast, no unsafe code,
