@@ -8,7 +8,7 @@
 
 #![forbid(unsafe_code)]
 
-use std::{fmt, collections::HashMap};
+use std::{collections::HashMap, fmt};
 
 // ── Error ─────────────────────────────────────────────────────────────────────
 
@@ -18,7 +18,11 @@ pub enum SecurityError {
     InvalidCvssScore(String),
     PolicyNotFound(String),
     SubjectNotRegistered(String),
-    PermissionDenied { subject: String, object: String, action: String },
+    PermissionDenied {
+        subject: String,
+        object: String,
+        action: String,
+    },
 }
 
 impl fmt::Display for SecurityError {
@@ -28,8 +32,11 @@ impl fmt::Display for SecurityError {
             Self::InvalidCvssScore(s) => write!(f, "invalid CVSS score: {s}"),
             Self::PolicyNotFound(s) => write!(f, "policy not found: {s}"),
             Self::SubjectNotRegistered(s) => write!(f, "subject not registered: {s}"),
-            Self::PermissionDenied { subject, object, action } =>
-                write!(f, "permission denied: {subject} → {action} → {object}"),
+            Self::PermissionDenied {
+                subject,
+                object,
+                action,
+            } => write!(f, "permission denied: {subject} → {action} → {object}"),
         }
     }
 }
@@ -50,21 +57,27 @@ pub enum Severity {
 
 impl Severity {
     pub fn from_score(score: f32) -> Self {
-        if score <= 0.0       { Self::None }
-        else if score < 4.0   { Self::Low }
-        else if score < 7.0   { Self::Medium }
-        else if score < 9.0   { Self::High }
-        else                  { Self::Critical }
+        if score <= 0.0 {
+            Self::None
+        } else if score < 4.0 {
+            Self::Low
+        } else if score < 7.0 {
+            Self::Medium
+        } else if score < 9.0 {
+            Self::High
+        } else {
+            Self::Critical
+        }
     }
 }
 
 impl fmt::Display for Severity {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
-            Self::None     => "None",
-            Self::Low      => "Low",
-            Self::Medium   => "Medium",
-            Self::High     => "High",
+            Self::None => "None",
+            Self::Low => "Low",
+            Self::Medium => "Medium",
+            Self::High => "High",
             Self::Critical => "Critical",
         })
     }
@@ -73,23 +86,23 @@ impl fmt::Display for Severity {
 /// A known CVE entry.
 #[derive(Debug, Clone)]
 pub struct Vulnerability {
-    pub cve_id:           String,
+    pub cve_id: String,
     pub affected_package: String,
     pub affected_version: String,
-    pub cvss_score:       f32,
-    pub severity:         Severity,
-    pub description:      String,
-    pub fixed_in:         Option<String>,
+    pub cvss_score: f32,
+    pub severity: Severity,
+    pub description: String,
+    pub fixed_in: Option<String>,
 }
 
 impl Vulnerability {
     /// Create a new vulnerability entry. CVE ID must match CVE-YYYY-NNNNN format.
     pub fn new(
-        cve_id:           impl Into<String>,
+        cve_id: impl Into<String>,
         affected_package: impl Into<String>,
         affected_version: impl Into<String>,
-        cvss_score:       f32,
-        description:      impl Into<String>,
+        cvss_score: f32,
+        description: impl Into<String>,
     ) -> Result<Self, SecurityError> {
         let cve_id = cve_id.into();
         if !is_valid_cve(&cve_id) {
@@ -115,13 +128,19 @@ impl Vulnerability {
         self
     }
 
-    pub fn is_fixed(&self) -> bool { self.fixed_in.is_some() }
+    pub fn is_fixed(&self) -> bool {
+        self.fixed_in.is_some()
+    }
 }
 
 fn is_valid_cve(id: &str) -> bool {
     let parts: Vec<&str> = id.split('-').collect();
-    if parts.len() < 3 { return false; }
-    if parts[0] != "CVE" { return false; }
+    if parts.len() < 3 {
+        return false;
+    }
+    if parts[0] != "CVE" {
+        return false;
+    }
     parts[1].parse::<u16>().is_ok() && parts[2].parse::<u32>().is_ok()
 }
 
@@ -132,7 +151,9 @@ pub struct SecurityAuditor {
 }
 
 impl SecurityAuditor {
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     pub fn register(&mut self, vuln: Vulnerability) {
         self.vulnerabilities.push(vuln);
@@ -140,24 +161,31 @@ impl SecurityAuditor {
 
     /// Find all vulnerabilities affecting a package.
     pub fn audit_package(&self, package: &str) -> Vec<&Vulnerability> {
-        self.vulnerabilities.iter()
+        self.vulnerabilities
+            .iter()
             .filter(|v| v.affected_package == package)
             .collect()
     }
 
     /// Return all unpatched (no fix version) vulnerabilities at or above severity.
     pub fn unpatched_at_severity(&self, min: Severity) -> Vec<&Vulnerability> {
-        self.vulnerabilities.iter()
+        self.vulnerabilities
+            .iter()
             .filter(|v| !v.is_fixed() && v.severity >= min)
             .collect()
     }
 
     /// Total vulnerability count.
-    pub fn count(&self) -> usize { self.vulnerabilities.len() }
+    pub fn count(&self) -> usize {
+        self.vulnerabilities.len()
+    }
 
     /// Count by severity.
     pub fn count_by_severity(&self, sev: Severity) -> usize {
-        self.vulnerabilities.iter().filter(|v| v.severity == sev).count()
+        self.vulnerabilities
+            .iter()
+            .filter(|v| v.severity == sev)
+            .count()
     }
 }
 
@@ -176,12 +204,12 @@ pub enum Action {
 impl fmt::Display for Action {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
-            Self::Read          => "read",
-            Self::Write         => "write",
-            Self::Execute       => "execute",
+            Self::Read => "read",
+            Self::Write => "write",
+            Self::Execute => "execute",
             Self::NetworkConnect => "network_connect",
-            Self::FileCreate    => "file_create",
-            Self::FileDelete    => "file_delete",
+            Self::FileCreate => "file_create",
+            Self::FileDelete => "file_delete",
         })
     }
 }
@@ -189,29 +217,44 @@ impl fmt::Display for Action {
 /// A policy rule: allow or deny a (subject, object, action) triple.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Rule {
-    Allow { object_prefix: String, action: Action },
-    Deny  { object_prefix: String, action: Action },
+    Allow {
+        object_prefix: String,
+        action: Action,
+    },
+    Deny {
+        object_prefix: String,
+        action: Action,
+    },
 }
 
 /// MAC policy for a named subject (process / domain).
 #[derive(Debug, Clone)]
 pub struct SubjectPolicy {
     pub subject: String,
-    rules:       Vec<Rule>,
+    rules: Vec<Rule>,
 }
 
 impl SubjectPolicy {
     pub fn new(subject: impl Into<String>) -> Self {
-        Self { subject: subject.into(), rules: Vec::new() }
+        Self {
+            subject: subject.into(),
+            rules: Vec::new(),
+        }
     }
 
     pub fn allow(mut self, object_prefix: impl Into<String>, action: Action) -> Self {
-        self.rules.push(Rule::Allow { object_prefix: object_prefix.into(), action });
+        self.rules.push(Rule::Allow {
+            object_prefix: object_prefix.into(),
+            action,
+        });
         self
     }
 
     pub fn deny(mut self, object_prefix: impl Into<String>, action: Action) -> Self {
-        self.rules.push(Rule::Deny { object_prefix: object_prefix.into(), action });
+        self.rules.push(Rule::Deny {
+            object_prefix: object_prefix.into(),
+            action,
+        });
         self
     }
 
@@ -221,10 +264,18 @@ impl SubjectPolicy {
         let mut permitted = false;
         for rule in &self.rules {
             match rule {
-                Rule::Deny { object_prefix, action: a } if a == action
-                    && object.starts_with(object_prefix.as_str()) => { return false; }
-                Rule::Allow { object_prefix, action: a } if a == action
-                    && object.starts_with(object_prefix.as_str()) => { permitted = true; }
+                Rule::Deny {
+                    object_prefix,
+                    action: a,
+                } if a == action && object.starts_with(object_prefix.as_str()) => {
+                    return false;
+                }
+                Rule::Allow {
+                    object_prefix,
+                    action: a,
+                } if a == action && object.starts_with(object_prefix.as_str()) => {
+                    permitted = true;
+                }
                 _ => {}
             }
         }
@@ -239,29 +290,39 @@ pub struct PolicyEngine {
 }
 
 impl PolicyEngine {
-    pub fn new() -> Self { Self::default() }
+    pub fn new() -> Self {
+        Self::default()
+    }
 
     pub fn register_policy(&mut self, policy: SubjectPolicy) {
         self.policies.insert(policy.subject.clone(), policy);
     }
 
     /// Enforce a MAC check. Returns Ok(()) if permitted, Err if denied or unknown.
-    pub fn enforce(&self, subject: &str, object: &str, action: Action)
-        -> Result<(), SecurityError> {
-        let policy = self.policies.get(subject)
+    pub fn enforce(
+        &self,
+        subject: &str,
+        object: &str,
+        action: Action,
+    ) -> Result<(), SecurityError> {
+        let policy = self
+            .policies
+            .get(subject)
             .ok_or_else(|| SecurityError::SubjectNotRegistered(subject.to_string()))?;
         if policy.check(object, &action) {
             Ok(())
         } else {
             Err(SecurityError::PermissionDenied {
                 subject: subject.to_string(),
-                object:  object.to_string(),
-                action:  action.to_string(),
+                object: object.to_string(),
+                action: action.to_string(),
             })
         }
     }
 
-    pub fn subject_count(&self) -> usize { self.policies.len() }
+    pub fn subject_count(&self) -> usize {
+        self.policies.len()
+    }
 }
 
 // ── Privilege separation ──────────────────────────────────────────────────────
@@ -280,15 +341,20 @@ pub enum Capability {
 /// A privilege-separated process descriptor.
 #[derive(Debug, Clone)]
 pub struct ProcessPrivileges {
-    pub uid:           u32,
-    pub gid:           u32,
-    capabilities:      std::collections::HashSet<Capability>,
-    no_new_privs:      bool,
+    pub uid: u32,
+    pub gid: u32,
+    capabilities: std::collections::HashSet<Capability>,
+    no_new_privs: bool,
 }
 
 impl ProcessPrivileges {
     pub fn new(uid: u32, gid: u32) -> Self {
-        Self { uid, gid, capabilities: Default::default(), no_new_privs: false }
+        Self {
+            uid,
+            gid,
+            capabilities: Default::default(),
+            no_new_privs: false,
+        }
     }
 
     pub fn with_cap(mut self, cap: Capability) -> Self {
@@ -301,9 +367,15 @@ impl ProcessPrivileges {
         self
     }
 
-    pub fn has_cap(&self, cap: Capability) -> bool { self.capabilities.contains(&cap) }
-    pub fn is_no_new_privs(&self) -> bool { self.no_new_privs }
-    pub fn is_root(&self) -> bool { self.uid == 0 }
+    pub fn has_cap(&self, cap: Capability) -> bool {
+        self.capabilities.contains(&cap)
+    }
+    pub fn is_no_new_privs(&self) -> bool {
+        self.no_new_privs
+    }
+    pub fn is_root(&self) -> bool {
+        self.uid == 0
+    }
 }
 
 // ── Tests ─────────────────────────────────────────────────────────────────────
@@ -318,18 +390,18 @@ mod tests {
 
     #[test]
     fn test_severity_classification() {
-        assert_eq!(Severity::from_score(0.0),  Severity::None);
-        assert_eq!(Severity::from_score(3.9),  Severity::Low);
-        assert_eq!(Severity::from_score(6.9),  Severity::Medium);
-        assert_eq!(Severity::from_score(8.9),  Severity::High);
-        assert_eq!(Severity::from_score(9.5),  Severity::Critical);
+        assert_eq!(Severity::from_score(0.0), Severity::None);
+        assert_eq!(Severity::from_score(3.9), Severity::Low);
+        assert_eq!(Severity::from_score(6.9), Severity::Medium);
+        assert_eq!(Severity::from_score(8.9), Severity::High);
+        assert_eq!(Severity::from_score(9.5), Severity::Critical);
         assert_eq!(Severity::from_score(10.0), Severity::Critical);
     }
 
     #[test]
     fn test_cve_id_validation() {
         assert!(Vulnerability::new("CVE-2026-1234", "pkg", "1.0", 7.0, "d").is_ok());
-        assert!(Vulnerability::new("CVE-99-99999",  "pkg", "1.0", 7.0, "d").is_ok());
+        assert!(Vulnerability::new("CVE-99-99999", "pkg", "1.0", 7.0, "d").is_ok());
         assert!(Vulnerability::new("INVALID", "pkg", "1.0", 7.0, "d").is_err());
         assert!(Vulnerability::new("CVE-XXXX-YY", "pkg", "1.0", 7.0, "d").is_err());
     }
@@ -344,7 +416,7 @@ mod tests {
     fn test_audit_package() {
         let mut auditor = SecurityAuditor::new();
         auditor.register(make_cve("CVE-2026-100", "openssl", 9.1));
-        auditor.register(make_cve("CVE-2026-101", "curl",    5.5));
+        auditor.register(make_cve("CVE-2026-101", "curl", 5.5));
         auditor.register(make_cve("CVE-2026-102", "openssl", 7.2));
         let results = auditor.audit_package("openssl");
         assert_eq!(results.len(), 2);
@@ -391,12 +463,15 @@ mod tests {
     #[test]
     fn test_policy_engine_enforce() {
         let mut engine = PolicyEngine::new();
-        let policy = SubjectPolicy::new("browser")
-            .allow("/tmp", Action::Write);
+        let policy = SubjectPolicy::new("browser").allow("/tmp", Action::Write);
         engine.register_policy(policy);
 
-        assert!(engine.enforce("browser", "/tmp/cache", Action::Write).is_ok());
-        assert!(engine.enforce("browser", "/etc/shadow", Action::Write).is_err());
+        assert!(engine
+            .enforce("browser", "/tmp/cache", Action::Write)
+            .is_ok());
+        assert!(engine
+            .enforce("browser", "/etc/shadow", Action::Write)
+            .is_err());
     }
 
     #[test]
