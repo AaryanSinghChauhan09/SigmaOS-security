@@ -14,3 +14,7 @@ cargo test
 ```
 
 Part of the SigmaOS multi-repository component ecosystem.
+
+## See Also
+
+- [SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel) — SigmaOS microkernel core (scheduler, VFS, syscall gate, memory)
