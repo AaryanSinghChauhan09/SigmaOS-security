@@ -1,6 +1,6 @@
 ---
 name: sigmaos-security-maintenance
-description: Maintain SigmaOS-security (system): Privilege separation, mandatory access control (MAC) policy engine, and CVE vulnerability auditor
+description: "Maintain SigmaOS-security (system): Privilege separation, mandatory access control (MAC) policy engine, and CVE vulnerability auditor"
 ---
 
 # SigmaOS-security Maintenance & Parity Skill
