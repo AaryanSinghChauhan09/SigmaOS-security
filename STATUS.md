@@ -57,6 +57,12 @@ Architectural and reliability patterns inspired by mature open-source components
 - [ ] Replace `$comp` template placeholders in `wiki/` and sync to the SigmaOS GitHub Wiki.
 - [ ] Deliver declared next milestone: Hardware and runtime integration.
 
+### 4.1a Debian-Edition Readiness
+
+- [ ] Audit/hardening checks must include Debian-specific surfaces:
+      apt sources signature verification, dpkg diversion audit, pending
+      kernel/reboot state via `needrestart`.
+
 ### 4.2 Architecture & Feature Roadmap (Security, Auth, Access Control, Secrets & Audit)
 
 1. Implement capability-based sandboxing, constant-time secret verification, and tamper-evident audit trails (Polkit/age/bubblewrap pattern).
