@@ -25,12 +25,12 @@ Use this skill whenever modifying `SigmaOS-security` code, tests, manifests, or 
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** Compiles and passes 10 unit and integration tests
+- **Next Milestone:** Hardware and runtime integration
+- **CI Workflows:** ci.yml, repository-hygiene.yml, rust-validation.yml
+- **Git State:** `main` @ bb9f185; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
