@@ -4,7 +4,7 @@ Privilege separation, mandatory access control (MAC) policy engine, and CVE vuln
 
 ## Component contract
 
-- **Provides:** security-substrate, cve-auditor, vulnerability-scanner, mac-policy-engine
+- **Provides:** `security-substrate`, `cve-auditor`, `vulnerability-scanner`, `mac-policy-engine`
 - **Depends on:** SigmaOS-kernel
 - **Maturity:** Implemented
 - **Language:** rust
