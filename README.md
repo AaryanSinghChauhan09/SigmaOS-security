@@ -58,4 +58,4 @@ rather than hand-editing._
 
 ## Depends on
 
-- [SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel) — declared dependency
+- [SigmaOS-kernel](https://github.com/AaryanSinghChauhan09/SigmaOS-kernel) — Kernel component for SigmaOS — currently a minimal scaffold; see STATUS.md for maturity
