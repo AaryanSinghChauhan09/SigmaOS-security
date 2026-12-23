@@ -3,7 +3,7 @@
 - **Description:** Privilege separation, mandatory access control (MAC) policy engine, and CVE vulnerability auditor
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~611 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `security-substrate`, `cve-auditor`, `vulnerability-scanner`, `mac-policy-engine`
 - **Depends on:** `SigmaOS-kernel`
 
