@@ -4,6 +4,7 @@ tier = 1
 stability = "beta"
 language = "rust"
 description = "Privilege separation, mandatory access control (MAC) policy engine, and CVE vulnerability auditor"
+license = "GPL-3.0-or-later"
 upstream = ["https://github.com/canonical/ubuntu-security-notices"]
 
 [contract]
