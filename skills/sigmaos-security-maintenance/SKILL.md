@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-security` code, tests, manifests, or 
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | "privilege-separation", "mac-policy", "cve-audit" |
+| **Provides** | "security-substrate", "cve-auditor", "vulnerability-scanner", "mac-policy-engine" |
 | **Depends on** | "SigmaOS-kernel" |
 
 ## 2. Current Status
