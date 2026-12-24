@@ -10,7 +10,7 @@ Apply this skill when aligning `SigmaOS-security` (`Security, Sandboxing & Ident
 ## 1. Domain Parity Benchmarks (Internal Reference Only)
 
 - **Debian Benchmark:** Debian Hardening (`-fPIE`, `_FORTIFY_SOURCE=3`, AppArmor/Landlock) and Tails/Parrot ephemeral `/run` live hardening
-- **Linux Mint Benchmark:** Fedora SELinux enforcing, Qubes `qrexec`/compartment isolation, and Linux Mint `ufw` sane defaults
+- **Linux Mint Benchmark:** Fedora SELinux enforcing, Kali forensic/audit isolation (`kali-tweaks`, non-root capture), Qubes `qrexec`, and Mint `ufw` defaults
 - **Contract:** `provides`: `security-substrate`, `cve-auditor`, `vulnerability-scanner`, `mac-policy-engine` · `depends_on`: `SigmaOS-kernel`
 
 ## 2. Packaging, FHS & Identity Rules
