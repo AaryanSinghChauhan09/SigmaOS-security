@@ -380,6 +380,9 @@ impl ProcessPrivileges {
 
 // ── Tests ─────────────────────────────────────────────────────────────────────
 
+/// Module extracted from the SigmaOS-system monolith.
+pub mod sigmaprivilegemanager;
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -498,6 +501,3 @@ mod tests {
         assert!(root.has_cap(Capability::SysAdmin));
     }
 }
-
-/// Module extracted from the SigmaOS-system monolith.
-pub mod sigmaprivilegemanager;
