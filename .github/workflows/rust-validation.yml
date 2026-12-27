@@ -33,13 +33,19 @@ jobs:
 
           component = Path.cwd().resolve()
           token = os.environ.get("SIGMAOS_REPO_TOKEN")
-          if not token:
-              raise SystemExit("configure SIGMAOS_REPO_TOKEN with read access to private SigmaOS dependencies")
-          clone_env = os.environ.copy()
-          credentials = base64.b64encode(f"x-access-token:{token}".encode()).decode()
-          clone_env["GIT_CONFIG_COUNT"] = "1"
-          clone_env["GIT_CONFIG_KEY_0"] = "http.https://github.com/.extraheader"
-          clone_env["GIT_CONFIG_VALUE_0"] = f"AUTHORIZATION: basic {credentials}"
+          clone_env = None
+          def clone_env_with_token():
+              nonlocal clone_env
+              if clone_env is None:
+                  if not token:
+                      raise SystemExit("configure SIGMAOS_REPO_TOKEN with read access to private SigmaOS dependencies")
+                  import base64
+                  clone_env = os.environ.copy()
+                  credentials = base64.b64encode(f"x-access-token:{token}".encode()).decode()
+                  clone_env["GIT_CONFIG_COUNT"] = "1"
+                  clone_env["GIT_CONFIG_KEY_0"] = "http.https://github.com/.extraheader"
+                  clone_env["GIT_CONFIG_VALUE_0"] = f"AUTHORIZATION: basic {credentials}"
+              return clone_env
           pending = [component]
           inspected = set()
           while pending:
@@ -68,7 +74,7 @@ jobs:
                                f"https://github.com/AaryanSinghChauhan09/{repository}.git",
                                str(dependency)],
                               check=True,
-                              env=clone_env,
+                              env=clone_env_with_token(),
                           )
                       pending.append(dependency)
           PY
