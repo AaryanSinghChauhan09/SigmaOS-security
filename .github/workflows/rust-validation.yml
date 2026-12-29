@@ -35,7 +35,7 @@ jobs:
           token = os.environ.get("SIGMAOS_REPO_TOKEN")
           clone_env = None
           def clone_env_with_token():
-              nonlocal clone_env
+              global clone_env
               if clone_env is None:
                   if not token:
                       raise SystemExit("configure SIGMAOS_REPO_TOKEN with read access to private SigmaOS dependencies")
