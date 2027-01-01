@@ -11,12 +11,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 2 source file(s), ~611 LOC + 1 shell script(s), ~78 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 3
-- **Last commit:** skills: add Kali Linux benchmarks to parity skill (2026-12-24)
-- **Working tree:** 2 uncommitted change(s)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
+- **Working tree:** clean
 
 ## Connection status
 
-- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-security.git
+- **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-security
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
